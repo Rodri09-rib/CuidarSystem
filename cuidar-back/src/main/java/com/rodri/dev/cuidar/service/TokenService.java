@@ -18,44 +18,44 @@ public class TokenService {
     @Value("${api.security.token.secret}")
     private String secret;
 
-   public String generateToken(User user) {
+    public String createToken(User user) {
 
-       try {
+        try {
 
-           Algorithm algorithm = Algorithm.HMAC256(secret);
+            Algorithm algorithm = Algorithm.HMAC256(secret);
 
-           return JWT.create()
-                   .withIssuer("cuidar-api")
-                   .withSubject(String.valueOf(user.getId()))
-                   .withExpiresAt(generateExpirationDate())
-                   .sign(algorithm);
-       }
-        catch (JWTCreationException ex) {
-           throw new RuntimeException("Error: ", ex);
+         return JWT.create()
+                    .withIssuer("cuidar-api")
+                    .withSubject(String.valueOf(user.getId()))
+                    .withExpiresAt(generateExpirationTime())
+                    .sign(algorithm);
         }
-   }
+          catch (JWTCreationException ex) {
+            throw new IllegalStateException("Error trying to create token: ", ex);
+          }
+    }
 
-   public String validateToken(String token) {
+    public String validateToken(String token) {
 
-       try {
+        try {
 
-           Algorithm algorithm = Algorithm.HMAC256(secret);
+            Algorithm algorithm = Algorithm.HMAC256(secret);
 
-           return JWT.require(algorithm)
-                   .withIssuer("cuidar-api")
-                   .build()
-                   .verify(token)
-                   .getSubject();
-       } catch (JWTVerificationException ex) {
-           return null;
-       }
-   }
+            return JWT.require(algorithm)
+                    .withIssuer("cuidar-api")
+                    .build()
+                    .verify(token)
+                    .getSubject();
+        }
+          catch (JWTVerificationException ex) {
+            return null;
+          }
+    }
 
-   private Instant generateExpirationDate() {
-       return LocalDateTime.now()
-               .plusHours(2)
-               .atZone(ZoneId.of("America/Sao_Paulo"))
-               .toInstant();
-   }
-
+    private Instant generateExpirationTime() {
+        return LocalDateTime.now()
+                .plusMinutes(30)
+                .atZone(ZoneId.of("America/Sao_Paulo"))
+                .toInstant();
+    }
 }

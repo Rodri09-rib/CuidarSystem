@@ -16,4 +16,5 @@ public record UserDto(
     public UserDto(User user, String token) {
         this(user.getId(), user.getName(), user.getEmail(), token);
     }
+
 }

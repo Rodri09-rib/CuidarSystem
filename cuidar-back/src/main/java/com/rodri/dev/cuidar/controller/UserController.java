@@ -3,11 +3,16 @@ package com.rodri.dev.cuidar.controller;
 import com.rodri.dev.cuidar.dto.LoginRequestDto;
 import com.rodri.dev.cuidar.dto.UserDto;
 import com.rodri.dev.cuidar.dto.UserRequestDto;
+import com.rodri.dev.cuidar.entity.AuthenticatedUser;
 import com.rodri.dev.cuidar.entity.User;
+import com.rodri.dev.cuidar.service.TokenService;
 import com.rodri.dev.cuidar.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,9 +23,15 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final AuthenticationManager authenticationManager;
+    private final TokenService tokenService;
 
-    public UserController(UserService userService) {
+
+    public UserController(UserService userService, AuthenticationManager authenticationManager, TokenService tokenService) {
         this.userService = userService;
+
+        this.authenticationManager = authenticationManager;
+        this.tokenService = tokenService;
     }
 
     @PostMapping
@@ -30,9 +41,14 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserDto> userLogin(@RequestBody LoginRequestDto loginRequestDto) {
-        UserDto user = userService.login(loginRequestDto);
-        return ResponseEntity.ok(user);
+    public ResponseEntity<String> userLogin(@RequestBody LoginRequestDto loginRequestDto) {
+
+        var userPass = new UsernamePasswordAuthenticationToken(loginRequestDto.email(), loginRequestDto.password());
+        var auth = this.authenticationManager.authenticate(userPass);
+        var user = ((AuthenticatedUser)auth.getPrincipal()).getUser();
+        var token = tokenService.createToken(user);
+
+        return ResponseEntity.ok(token);
     }
 
     @GetMapping
@@ -63,3 +79,5 @@ public class UserController {
     }
 
 }
+
+
