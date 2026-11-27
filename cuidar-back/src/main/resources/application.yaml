@@ -1,0 +1,19 @@
+spring:
+ datasource:
+   url: ${DB_URL}
+   username: ${DB_USERNAME}
+   password: ${DB_PASSWORD}
+ config:
+   import: "optional:file:.env[.properties],optional:file:cuidar-back/.env[.properties]"
+ flyway:
+   enabled: true
+   baseline-on-migrate: true
+ jpa:
+   hibernate:
+     ddl-auto: validate
+   show-sql: true
+
+api:
+  security:
+   token:
+     secret: ${JWT_SECRET}
