@@ -11,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class UserService {
@@ -29,14 +30,14 @@ public class UserService {
        User newUser = new User();
        String passCript = passwordEncoder.encode(userRequestDto.password());
        newUser.setName(userRequestDto.name());
-       newUser.setEmail(userRequestDto.email());
+       newUser.setEmail(normalizeEmail(userRequestDto.email()));
        newUser.setPassword(passCript);
 
        return userRepository.save(newUser);
     }
 
     public UserDto login(LoginRequestDto loginRequestDto) {
-        User user = userRepository.findByEmail(loginRequestDto.email())
+        User user = userRepository.findByEmail(normalizeEmail(loginRequestDto.email()))
                 .orElseThrow(() -> new ResourceNotFoundException("Email não encontrado"));
 
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
@@ -67,10 +68,14 @@ public class UserService {
 
         String newPassCript = passwordEncoder.encode(userRequestDto.password());
         updateUser.setName(userRequestDto.name());
-        updateUser.setEmail(userRequestDto.email());
+        updateUser.setEmail(normalizeEmail(userRequestDto.email()));
         updateUser.setPassword(newPassCript);
 
         return userRepository.save(updateUser);
+    }
+
+    private String normalizeEmail(String email) {
+        return email == null ? null : email.trim().toLowerCase(Locale.ROOT);
     }
 
     public void deleteById(Long id) {

@@ -1,0 +1,22 @@
+<section>
+  <h2>Minha conta</h2>
+
+  <form (ngSubmit)="updateUser()">
+    <label>Nome</label>
+    <input type="text" name="name" [(ngModel)]="updateData.name" required>
+
+    <label>E-mail</label>
+    <input type="email" name="email" [(ngModel)]="updateData.email" required>
+
+    <label>Nova senha</label>
+    <input type="password" name="password" [(ngModel)]="updateData.password" required>
+
+    <label>Senha atual</label>
+    <input type="password" name="currentPassword" [(ngModel)]="updateData.currentPassword" required>
+
+    <button type="submit">Salvar alterações</button>
+  </form>
+
+  <button type="button" (click)="logout()">Sair</button>
+  <button type="button" (click)="deleteUser()">Excluir conta</button>
+</section>

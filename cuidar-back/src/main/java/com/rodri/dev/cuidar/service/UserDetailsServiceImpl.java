@@ -1,12 +1,13 @@
 package com.rodri.dev.cuidar.service;
 
 import com.rodri.dev.cuidar.entity.AuthenticatedUser;
-import com.rodri.dev.cuidar.exception.ResourceNotFoundException;
 import com.rodri.dev.cuidar.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.util.Locale;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
@@ -19,8 +20,9 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        return userRepository.findByEmail(email)
+        String normalizedEmail = email == null ? null : email.trim().toLowerCase(Locale.ROOT);
+        return userRepository.findByEmail(normalizedEmail)
                 .map(AuthenticatedUser::new)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found."));
+                .orElseThrow(() -> new UsernameNotFoundException("E-mail ou senha incorretos."));
     }
 }

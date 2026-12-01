@@ -1,0 +1,347 @@
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21s-7-4.5-9.5-8.5C.8 9.6 2.2 5.5 6 4.8c2.2-.4 4.1.7 5 2.2.9-1.5 2.8-2.6 5-2.2 3.8.7 5.2 4.8 3.5 7.7C19 16.5 12 21 12 21z"/>
+            <path d="M8.5 12h2l1.2-2.5 1.6 5 1.2-2.5h1.5"/>
+          </svg>
+        </div>
+        <span class="brand-name">Cuidar</span>
+      </div>
+
+      <span class="nav-section-title">ESPAÇO DA ENFERMAGEM</span>
+
+      <nav class="nav-list">
+        <button class="nav-item" [class.active]="activeMenu() === 'overview'" (click)="activeMenu.set('overview')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Visão geral</span>
+        </button>
+
+        <button class="nav-item" [class.active]="activeMenu() === 'patients'" (click)="activeMenu.set('patients')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Pacientes</span>
+        </button>
+
+        <button class="nav-item" [class.active]="activeMenu() === 'tasks'" (click)="activeMenu.set('tasks')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Tarefas e cuidados</span>
+          <span class="nav-badge">{{ pendingTasks() }}</span>
+        </button>
+
+        <button class="nav-item" [class.active]="activeMenu() === 'schedule'" (click)="activeMenu.set('schedule')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>Escala de plantões</span>
+        </button>
+
+        <button class="nav-item" [class.active]="activeMenu() === 'team'" (click)="activeMenu.set('team')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Equipe</span>
+        </button>
+
+        <button class="nav-item" [class.active]="activeMenu() === 'reports'" (click)="activeMenu.set('reports')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>
+          </svg>
+          <span>Relatórios</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+
+      <nav class="nav-list">
+        <button class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Configurações</span>
+        </button>
+
+        <button class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Central de ajuda</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="wellness-card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 21s-7-4.5-9.5-8.5C.8 9.6 2.2 5.5 6 4.8c2.2-.4 4.1.7 5 2.2.9-1.5 2.8-2.6 5-2.2 3.8.7 5.2 4.8 3.5 7.7C19 16.5 12 21 12 21z"/>
+        </svg>
+        <strong>Cuidar começa por você.</strong>
+        <p>Reserve um momento para a sua pausa.</p>
+      </div>
+      <span class="copyright">Cuidar © 2026</span>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-wrapper">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="hospital-info">
+        <strong>Cuidar</strong>
+        <span>{{ user.email }}</span>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Buscar paciente ou prontuário"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" aria-label="Notificações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+
+        <div class="user-profile">
+          <div class="user-text">
+            <strong>{{ user.fullName }}</strong>
+            <span>Usuário autenticado</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD CONTENT -->
+    <main class="content">
+      <!-- GREETING ROW -->
+      <section class="greeting-row">
+        <div>
+          <h1>Bom plantão, {{ user.name }}</h1>
+          <p>Tudo o que sua equipe precisa para cuidar, em um só lugar.</p>
+        </div>
+
+        <div class="greeting-actions">
+          <div class="shift-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <div>
+              <span class="shift-label">ÁREA ATIVA</span>
+              <strong class="shift-time">Dashboard</strong>
+            </div>
+          </div>
+
+          <button class="btn-primary">
+            <span>+</span> Novo registro
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI CARDS -->
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span>Pacientes na unidade</span>
+            <div class="kpi-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value">--</div>
+          <span class="kpi-sub">Dados ainda não disponíveis</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span>Cuidados pendentes</span>
+            <div class="kpi-icon orange">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value">{{ pendingTasksLabel() }}</div>
+          <span class="kpi-sub">Dados ainda não disponíveis</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span>Medicações no horário</span>
+            <div class="kpi-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value">--</div>
+          <span class="kpi-sub">Dados ainda não disponíveis</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-header">
+            <span>Profissionais no plantão</span>
+            <div class="kpi-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value">--</div>
+          <span class="kpi-sub">Dados ainda não disponíveis</span>
+        </article>
+      </section>
+
+      <!-- MIDDLE GRID: PATIENTS + PRIORITY TASKS -->
+      <section class="main-grid">
+        <!-- PATIENTS TABLE -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Pacientes sob cuidado</h2>
+              <span class="card-subtitle">{{ filteredPatients().length }} paciente(s)</span>
+            </div>
+            <a class="link-action" href="javascript:void(0)">Ver todos →</a>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>PACIENTE</th>
+                <th>LEITO</th>
+                <th>CUIDADOS</th>
+                <th>STATUS</th>
+                <th>RESPONSÁVEL</th>
+              </tr>
+              </thead>
+              <tbody>
+              @for (patient of filteredPatients(); track patient.record) {
+              <tr>
+                <td>
+                  <div class="patient-name">{{ patient.name }}</div>
+                  <div class="patient-meta">{{ patient.age }} anos · Pront. {{ patient.record }}</div>
+                </td>
+                <td class="bed-cell">{{ patient.bed }}</td>
+                <td>{{ patient.care }}</td>
+                <td>
+                      <span class="status-badge" [ngClass]="getStatusClass(patient.status)">
+                        {{ patient.status }}
+                      </span>
+                </td>
+                <td>{{ patient.responsible }}</td>
+              </tr>
+              }
+              @empty {
+              <tr>
+                <td colspan="5">Nenhum paciente disponível.</td>
+              </tr>
+              }
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- PRIORITY TASKS -->
+        <article class="card tasks-card">
+          <div class="card-header">
+            <div>
+              <h2>Tarefas prioritárias</h2>
+              <span class="card-subtitle">Próximos cuidados do plantão</span>
+            </div>
+            <span class="count-pill">{{ tasks().length }}</span>
+          </div>
+
+          <div class="task-list">
+            @for (task of tasks(); track task.id) {
+            <label class="task-item" [class.done]="task.done">
+              <input type="checkbox" [checked]="task.done" (change)="toggleTask(task.id)" />
+              <div class="task-info">
+                <span class="task-time" [class.urgent]="task.urgent">{{ task.time }}</span>
+                <strong class="task-title">{{ task.title }}</strong>
+                <span class="task-meta">{{ task.patientInfo }}</span>
+              </div>
+            </label>
+            }
+            @empty {
+            <div class="task-item">Nenhuma tarefa disponível.</div>
+            }
+          </div>
+
+          <a class="link-action footer-link" href="javascript:void(0)">Ver todas as tarefas →</a>
+        </article>
+      </section>
+
+      <!-- BOTTOM GRID: TEAM + HANDOFF -->
+      <section class="main-grid">
+        <!-- TEAM ON SHIFT -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Equipe de plantão</h2>
+              <span class="card-subtitle">Nenhum dado de equipe disponível</span>
+            </div>
+            <a class="link-action" href="javascript:void(0)">Ver escala →</a>
+          </div>
+
+          <div class="team-grid">
+            @for (member of team; track member.name) {
+            <div class="team-card">
+              <strong>{{ member.name }}</strong>
+              <span class="team-role">{{ member.role }}</span>
+              <div class="team-status">
+                <span class="status-dot"></span>
+                <span>{{ member.status }} · {{ member.patientsCount }} pacientes</span>
+              </div>
+            </div>
+            }
+            @empty {
+            <div class="team-card">Nenhum profissional disponível.</div>
+            }
+          </div>
+        </article>
+
+        <!-- SHIFT HANDOFF -->
+        <article class="card handoff-card">
+          <div class="card-header">
+            <div>
+              <h2>Passagem de plantão</h2>
+              <span class="card-subtitle">Informação contínua, cuidado seguro.</span>
+            </div>
+          </div>
+
+          <div class="handoff-box">
+            <strong>Sem atualizações</strong>
+            <p>Não há informações de plantão disponíveis no momento.</p>
+          </div>
+
+          <button class="btn-outline">Abrir resumo do plantão →</button>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
