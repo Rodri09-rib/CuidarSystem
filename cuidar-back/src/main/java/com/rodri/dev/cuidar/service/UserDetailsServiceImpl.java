@@ -1,7 +1,6 @@
 package com.rodri.dev.cuidar.service;
 
 import com.rodri.dev.cuidar.entity.AuthenticatedUser;
-import com.rodri.dev.cuidar.exception.ResourceNotFoundException;
 import com.rodri.dev.cuidar.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -19,8 +18,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        return userRepository.findByEmail(email)
-                .map(AuthenticatedUser::new)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found."));
+            return userRepository.findByEmail(email)
+                    .map(AuthenticatedUser :: new)
+                    .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 }

@@ -1,16 +1,17 @@
 package com.rodri.dev.cuidar.service;
 
-import com.rodri.dev.cuidar.dto.LoginRequestDto;
-import com.rodri.dev.cuidar.dto.UserDto;
 import com.rodri.dev.cuidar.dto.UserRequestDto;
 import com.rodri.dev.cuidar.entity.User;
+import com.rodri.dev.cuidar.exception.EmailAlreadyExistsException;
+import com.rodri.dev.cuidar.exception.InvalidCurrentPasswordException;
 import com.rodri.dev.cuidar.exception.ResourceNotFoundException;
+import com.rodri.dev.cuidar.exception.UserAccessDeniedException;
 import com.rodri.dev.cuidar.repository.UserRepository;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class UserService {
@@ -26,30 +27,19 @@ public class UserService {
     }
 
     public User createUser(UserRequestDto userRequestDto) {
-       User newUser = new User();
-       String passCript = passwordEncoder.encode(userRequestDto.password());
-       newUser.setName(userRequestDto.name());
-       newUser.setEmail(userRequestDto.email());
-       newUser.setPassword(passCript);
+        String email = normalizeEmail(userRequestDto.email());
 
-       return userRepository.save(newUser);
-    }
-
-    public UserDto login(LoginRequestDto loginRequestDto) {
-        User user = userRepository.findByEmail(loginRequestDto.email())
-                .orElseThrow(() -> new ResourceNotFoundException("Email não encontrado"));
-
-        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-
-        if(encoder.matches(loginRequestDto.password(), user.getPassword())) {
-
-
-
-            return new UserDto(user);
+        if (userRepository.findByEmail(email).isPresent()) {
+            throw new EmailAlreadyExistsException("Este e-mail já está em uso");
         }
-         else {
-             throw new ResourceNotFoundException("Senha incorreta");
-        }
+
+        User newUser = new User();
+        String passCript = passwordEncoder.encode(userRequestDto.password());
+        newUser.setName(userRequestDto.name());
+        newUser.setEmail(email);
+        newUser.setPassword(passCript);
+
+        return userRepository.save(newUser);
     }
 
     public List<User> findAll() {
@@ -61,16 +51,36 @@ public class UserService {
                -> new ResourceNotFoundException("Usuário não encontrado"));
     }
 
-    public User updateById(Long id, UserRequestDto userRequestDto) {
+    public User updateById(Long id, UserRequestDto userRequestDto, Long authenticatedUserId) {
+        if (!id.equals(authenticatedUserId)) {
+            throw new UserAccessDeniedException("Você não pode alterar outro usuário");
+        }
+
         User updateUser = userRepository.findById(id).orElseThrow(()
                 -> new ResourceNotFoundException("Usuário não encontrado"));
 
+        if (userRequestDto.currentPassword() == null
+                || !passwordEncoder.matches(userRequestDto.currentPassword(), updateUser.getPassword())) {
+            throw new InvalidCurrentPasswordException("Senha atual incorreta");
+        }
+
+        String email = normalizeEmail(userRequestDto.email());
+        userRepository.findByEmail(email).ifPresent(existingUser -> {
+            if (!existingUser.getId().equals(updateUser.getId())) {
+                throw new EmailAlreadyExistsException("Este e-mail já está em uso");
+            }
+        });
+
         String newPassCript = passwordEncoder.encode(userRequestDto.password());
         updateUser.setName(userRequestDto.name());
-        updateUser.setEmail(userRequestDto.email());
+        updateUser.setEmail(email);
         updateUser.setPassword(newPassCript);
 
         return userRepository.save(updateUser);
+    }
+
+    private String normalizeEmail(String email) {
+        return email == null ? null : email.trim().toLowerCase(Locale.ROOT);
     }
 
     public void deleteById(Long id) {

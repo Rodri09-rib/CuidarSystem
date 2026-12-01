@@ -24,7 +24,7 @@ public class TokenService {
 
             Algorithm algorithm = Algorithm.HMAC256(secret);
 
-         return JWT.create()
+            return JWT.create()
                     .withIssuer("cuidar-api")
                     .withSubject(String.valueOf(user.getId()))
                     .withExpiresAt(generateExpirationTime())
@@ -34,7 +34,6 @@ public class TokenService {
             throw new IllegalStateException("Error trying to create token: ", ex);
           }
     }
-
     public String validateToken(String token) {
 
         try {

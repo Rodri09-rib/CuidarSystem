@@ -5,14 +5,12 @@ import com.rodri.dev.cuidar.dto.UserDto;
 import com.rodri.dev.cuidar.dto.UserRequestDto;
 import com.rodri.dev.cuidar.entity.AuthenticatedUser;
 import com.rodri.dev.cuidar.entity.User;
-import com.rodri.dev.cuidar.service.TokenService;
+import com.rodri.dev.cuidar.service.AuthService;
 import com.rodri.dev.cuidar.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.authorization.AuthorizationManager;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,15 +21,11 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
-    private final AuthenticationManager authenticationManager;
-    private final TokenService tokenService;
+    private final AuthService authService;
 
-
-    public UserController(UserService userService, AuthenticationManager authenticationManager, TokenService tokenService) {
+    public UserController(UserService userService, AuthService authService) {
         this.userService = userService;
-
-        this.authenticationManager = authenticationManager;
-        this.tokenService = tokenService;
+        this.authService = authService;
     }
 
     @PostMapping
@@ -41,14 +35,8 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> userLogin(@RequestBody LoginRequestDto loginRequestDto) {
-
-        var userPass = new UsernamePasswordAuthenticationToken(loginRequestDto.email(), loginRequestDto.password());
-        var auth = this.authenticationManager.authenticate(userPass);
-        var user = ((AuthenticatedUser)auth.getPrincipal()).getUser();
-        var token = tokenService.createToken(user);
-
-        return ResponseEntity.ok(token);
+    public ResponseEntity<UserDto> userLogin(@RequestBody @Valid LoginRequestDto loginRequestDto) {
+        return ResponseEntity.ok(authService.login(loginRequestDto));
     }
 
     @GetMapping
@@ -66,14 +54,22 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserDto> updateById(@PathVariable Long id, @RequestBody @Valid UserRequestDto userRequestDto) {
-        User updateUser = userService.updateById(id, userRequestDto);
+    public ResponseEntity<UserDto> updateById(@PathVariable Long id,
+                                             @RequestBody @Valid UserRequestDto userRequestDto,
+                                             @AuthenticationPrincipal AuthenticatedUser authenticatedUser) {
+        User updateUser = userService.updateById(id, userRequestDto,
+                authenticatedUser.getUser().getId());
 
-        return  ResponseEntity.ok().body(new UserDto(updateUser));
+        return ResponseEntity.ok().body(new UserDto(updateUser));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable Long id) {
+    public void deleteById(@PathVariable Long id,
+                           @AuthenticationPrincipal AuthenticatedUser authenticatedUser) {
+        if (!authenticatedUser.getUser().getId().equals(id)) {
+            throw new com.rodri.dev.cuidar.exception.UserAccessDeniedException(
+                    "Você não pode alterar outro usuário");
+        }
         userService.findById(id);
         userService.deleteById(id);
     }

@@ -11,10 +11,12 @@ public record UserRequestDto(
         String email,
 
         @NotBlank(message = "Password is required")
-        String password
+        String password,
+
+        String currentPassword
 ) {
         @Override
         public String toString() {
-                return "UserRequestDto[email = " + email + " password = xxx]";
+                return "UserRequestDto[email = " + email + " password = xxx, currentPassword = xxx]";
         }
 }
