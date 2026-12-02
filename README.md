@@ -116,6 +116,24 @@ O dashboard já apresenta a identidade visual e os principais módulos previstos
 
 Os dados exibidos nesses módulos devem ser tratados como protótipos de interface até a implementação das entidades e endpoints correspondentes.
 
+## Exemplos da interface
+
+### Página inicial
+
+![Página inicial do CuidarSystem](docs/images/tela-inicial.png)
+
+### Tela de login
+
+![Tela de login do CuidarSystem](docs/images/tela-login.png)
+
+### Tela de criação de conta
+
+![Tela de criação de conta do CuidarSystem](docs/images/tela-criar-conta.png)
+
+### Dashboard
+
+![Dashboard do CuidarSystem](docs/images/dashboard.png)
+
 ## Próximos passos
 
 * Implementar cadastro e consulta de pacientes
