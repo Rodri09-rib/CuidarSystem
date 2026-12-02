@@ -202,12 +202,6 @@ Os dados exibidos nesses módulos devem ser tratados como protótipos de interfa
 * Preparar testes de integração e segurança
 * Configurar ambientes de produção
 
-## Autor
-
-**Rodrigo Ferreira**
-
-Enfermeiro, especialista em Enfermagem Intensivista e desenvolvedor de software.
-
 ## Licença
 
 Este projeto está licenciado sob a licença MIT. Consulte o arquivo `LICENSE` para mais informações.
