@@ -4,13 +4,13 @@ import jakarta.validation.constraints.NotBlank;
 
 public record UserRequestDto(
 
-        @NotBlank(message = "Name is required")
+        @NotBlank(message = "Nome é obrigatório")
         String name,
 
-        @NotBlank(message = "Email is required")
+        @NotBlank(message = "Email é obrigatório")
         String email,
 
-        @NotBlank(message = "Password is required")
+        @NotBlank(message = "Senha é obrigatório")
         String password
 ) {
         @Override
