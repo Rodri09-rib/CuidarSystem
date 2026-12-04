@@ -1,13 +1,6 @@
 package com.rodri.dev.cuidar.entity;
 
 import jakarta.persistence.*;
-import org.jspecify.annotations.Nullable;
-import org.springframework.context.annotation.EnableLoadTimeWeaving;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
-
-import java.util.Collection;
-import java.util.List;
 
 @Entity
 @Table(name = "tb_user")
