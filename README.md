@@ -136,7 +136,6 @@ Os dados exibidos nesses módulos devem ser tratados como protótipos de interfa
 
 ## Próximos passos
 
-* Implementar cadastro e consulta de pacientes
 * Criar prontuários e registros de evoluções
 * Desenvolver o fluxo da Sistematização da Assistência de Enfermagem
 * Disponibilizar prescrição e controle de cuidados
