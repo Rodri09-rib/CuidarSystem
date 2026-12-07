@@ -23,7 +23,7 @@
           <span>Visão geral</span>
         </button>
 
-        <button class="nav-item" [class.active]="activeMenu() === 'patients'" (click)="activeMenu.set('patients')">
+        <button class="nav-item" [class.active]="activeMenu() === 'patients'" (click)="openPatients(); activeMenu.set('patients')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
@@ -155,7 +155,7 @@
             </div>
           </div>
 
-          <button class="btn-primary">
+          <button class="btn-primary" (click)="openNewPatient()">
             <span>+</span> Novo registro
           </button>
         </div>
@@ -172,8 +172,8 @@
               </svg>
             </div>
           </div>
-          <div class="kpi-value">--</div>
-          <span class="kpi-sub">Dados ainda não disponíveis</span>
+          <div class="kpi-value">{{ activePatientsCount() }}</div>
+          <span class="kpi-sub">Pacientes ativos no cadastro</span>
         </article>
 
         <article class="kpi-card">
@@ -225,7 +225,7 @@
               <h2>Pacientes sob cuidado</h2>
               <span class="card-subtitle">{{ filteredPatients().length }} paciente(s)</span>
             </div>
-            <a class="link-action" href="javascript:void(0)">Ver todos →</a>
+            <button type="button" class="link-action" (click)="openPatients()">Ver todos →</button>
           </div>
 
           <div class="table-wrapper">
@@ -233,27 +233,27 @@
               <thead>
               <tr>
                 <th>PACIENTE</th>
-                <th>LEITO</th>
-                <th>CUIDADOS</th>
+                <th>CPF</th>
+                <th>TELEFONE</th>
                 <th>STATUS</th>
-                <th>RESPONSÁVEL</th>
+                <th>TIPO SANGUÍNEO</th>
               </tr>
               </thead>
               <tbody>
-              @for (patient of filteredPatients(); track patient.record) {
+              @for (patient of filteredPatients(); track patient.id) {
               <tr>
                 <td>
                   <div class="patient-name">{{ patient.name }}</div>
-                  <div class="patient-meta">{{ patient.age }} anos · Pront. {{ patient.record }}</div>
+                  <div class="patient-meta">{{ getAge(patient.birthDate) }} anos · Pront. {{ patient.id }}</div>
                 </td>
-                <td class="bed-cell">{{ patient.bed }}</td>
-                <td>{{ patient.care }}</td>
+                <td class="bed-cell">{{ patient.cpf }}</td>
+                <td>{{ patient.phone }}</td>
                 <td>
-                      <span class="status-badge" [ngClass]="getStatusClass(patient.status)">
-                        {{ patient.status }}
-                      </span>
+                  <span class="status-badge" [ngClass]="patient.active ? 'badge-ok' : 'badge-pending'">
+                    {{ patient.active ? 'Ativo' : 'Inativo' }}
+                  </span>
                 </td>
-                <td>{{ patient.responsible }}</td>
+                <td>{{ patient.bloodType }}</td>
               </tr>
               }
               @empty {

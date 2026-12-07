@@ -1,7 +1,7 @@
 import { Component, OnDestroy, signal } from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule} from '@angular/forms';
-import {LoginRequestDto, UserRequestDto, UserService} from './UserService';
+import {LoginRequestDto, UserRequestDto, UserService} from './service/UserService';
 import {NavigationEnd, Router, RouterModule} from '@angular/router';
 import { Subscription } from 'rxjs';
 
@@ -22,16 +22,20 @@ export class App implements OnDestroy {
   currentMode : 'login' | 'register' = 'login';
 
   constructor(private userService: UserService, private router: Router) {
-    this.isDashboard.set(this.router.url.startsWith('/dashboard'));
+    this.isDashboard.set(this.isProtectedRoute(this.router.url));
     this.routerSubscription = this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
-        this.isDashboard.set(event.urlAfterRedirects.startsWith('/dashboard'));
+        this.isDashboard.set(this.isProtectedRoute(event.urlAfterRedirects));
       }
     });
   }
 
   ngOnDestroy(): void {
     this.routerSubscription.unsubscribe();
+  }
+
+  private isProtectedRoute(url: string): boolean {
+    return ['/dashboard', '/patients', '/account'].some(path => url.startsWith(path));
   }
 
   newUser : UserRequestDto = {

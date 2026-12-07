@@ -1,0 +1,32 @@
+<main class="patient-form-page">
+  <header class="page-header">
+    <div>
+      <a [routerLink]="patientId ? ['/patients', patientId] : '/patients'" class="back-link">← Voltar</a>
+      <h1>{{ patientId ? 'Editar paciente' : 'Novo paciente' }}</h1>
+    </div>
+  </header>
+
+  @if (loading) { <div class="state">Carregando dados...</div> }
+  @else {
+    <form (ngSubmit)="submit()" #patientForm="ngForm" class="form-card">
+      @if (errorMessage) { <div class="alert">{{ errorMessage }}</div> }
+
+      <div class="form-grid">
+        <label>Nome completo *<input name="name" [(ngModel)]="model.name" required /></label>
+        <label>E-mail *<input type="email" name="email" [(ngModel)]="model.email" required /></label>
+        <label>Data de nascimento *<input type="date" name="birthDate" [(ngModel)]="model.birthDate" required /></label>
+        <label>Gênero *<select name="gender" [(ngModel)]="model.gender" required><option value="MASCULINO">Masculino</option><option value="FEMININO">Feminino</option><option value="OUTRO">Outro</option></select></label>
+        <label>CPF *<input name="cpf" [(ngModel)]="model.cpf" required maxlength="14" placeholder="000.000.000-00" /></label>
+        <label>Telefone *<input name="phone" [(ngModel)]="model.phone" required maxlength="20" /></label>
+        <label>Tipo sanguíneo *<input name="bloodType" [(ngModel)]="model.bloodType" required placeholder="Ex.: O+" /></label>
+        <label>Endereço *<input name="address" [(ngModel)]="model.address" required /></label>
+        <label class="full">Histórico médico *<textarea name="medicalHistory" [(ngModel)]="model.medicalHistory" required rows="5"></textarea></label>
+      </div>
+
+      <div class="form-actions">
+        <a [routerLink]="patientId ? ['/patients', patientId] : '/patients'" class="secondary-button">Cancelar</a>
+        <button type="submit" class="primary-button" [disabled]="patientForm.invalid || saving">{{ saving ? 'Salvando...' : 'Salvar paciente' }}</button>
+      </div>
+    </form>
+  }
+</main>

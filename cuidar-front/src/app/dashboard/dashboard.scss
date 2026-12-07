@@ -414,6 +414,12 @@
   color: #64748b;
 }
 
+button.link-action {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 .link-action {
   font-size: 12px;
   font-weight: 600;

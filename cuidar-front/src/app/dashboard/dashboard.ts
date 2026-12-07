@@ -1,6 +1,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { PatientDto, PatientService } from '../service/PatientService';
 
 interface DashboardUser {
   fullName: string;
@@ -9,13 +11,14 @@ interface DashboardUser {
 }
 
 interface Patient {
+  id: number;
   name: string;
-  age: number;
-  record: string;
-  bed: string;
-  care: string;
-  status: string;
-  responsible: string;
+  email: string;
+  birthDate: string;
+  cpf: string;
+  phone: string;
+  bloodType: string;
+  active: boolean;
 }
 
 interface Task {
@@ -40,17 +43,22 @@ export class Dashboard {
 
   readonly user: DashboardUser = this.loadUser();
 
-  readonly patients: Patient[] = [];
+  readonly patients = signal<Patient[]>([]);
 
   readonly filteredPatients = computed(() => {
     const query = this.searchQuery().trim().toLowerCase();
-    if (!query) return this.patients;
+    if (!query) return this.patients();
 
-    return this.patients.filter(patient =>
+    return this.patients().filter(patient =>
       patient.name.toLowerCase().includes(query) ||
-      patient.record.toLowerCase().includes(query)
+      patient.cpf.toLowerCase().includes(query) ||
+      patient.email.toLowerCase().includes(query)
     );
   });
+
+  readonly activePatientsCount = computed(() =>
+    this.patients().filter(patient => patient.active).length
+  );
 
   readonly pendingTasks = computed(() => this.tasks().filter(task => !task.done).length);
   readonly pendingTasksLabel = computed(() => String(this.pendingTasks()).padStart(2, '0'));
@@ -58,6 +66,20 @@ export class Dashboard {
   readonly tasks = signal<Task[]>([]);
 
   readonly team: Array<{ name: string; role: string; status: string; patientsCount: number }> = [];
+
+  constructor(private patientService: PatientService, private router: Router) {
+    this.patientService.findAll().subscribe({
+      next: patients => this.patients.set(patients.map(patient => this.toDashboardPatient(patient)))
+    });
+  }
+
+  openPatients(): void {
+    void this.router.navigate(['/patients']);
+  }
+
+  openNewPatient(): void {
+    void this.router.navigate(['/patients/new']);
+  }
 
   toggleTask(id: number): void {
     this.tasks.update(tasks =>
@@ -69,6 +91,30 @@ export class Dashboard {
     if (status === 'Atenção') return 'badge-attention';
     if (status === 'Pendente') return 'badge-pending';
     return 'badge-ok';
+  }
+
+  private toDashboardPatient(patient: PatientDto): Patient {
+    return {
+      id: patient.id,
+      name: patient.name,
+      email: patient.email,
+      birthDate: patient.birthDate,
+      cpf: patient.cpf,
+      phone: patient.phone,
+      bloodType: patient.bloodType,
+      active: patient.active
+    };
+  }
+
+  getAge(birthDate: string): number {
+    const birth = new Date(`${birthDate}T00:00:00`);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    if (
+      today.getMonth() < birth.getMonth() ||
+      (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())
+    ) age--;
+    return age;
   }
 
   private loadUser(): DashboardUser {

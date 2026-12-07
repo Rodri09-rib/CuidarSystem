@@ -1,0 +1,35 @@
+<main class="patient-detail-page">
+  <header class="page-header">
+    <div>
+      <a routerLink="/patients" class="back-link">← Pacientes</a>
+      <h1>Detalhes do paciente</h1>
+    </div>
+  </header>
+
+  @if (loading) { <div class="state">Carregando paciente...</div> }
+  @else if (errorMessage) { <div class="alert">{{ errorMessage }}</div> }
+  @else if (patient) {
+    <section class="detail-card">
+      <div class="detail-header">
+        <div><h2>{{ patient.name }}</h2><span>Prontuário {{ patient.id }}</span></div>
+        <span class="status" [class.inactive]="!patient.active">{{ patient.active ? 'Ativo' : 'Inativo' }}</span>
+      </div>
+
+      <div class="details-grid">
+        <div><span>E-mail</span><strong>{{ patient.email }}</strong></div>
+        <div><span>Telefone</span><strong>{{ patient.phone }}</strong></div>
+        <div><span>CPF</span><strong>{{ patient.cpf }}</strong></div>
+        <div><span>Data de nascimento</span><strong>{{ patient.birthDate | date:'dd/MM/yyyy' }}</strong></div>
+        <div><span>Gênero</span><strong>{{ patient.gender }}</strong></div>
+        <div><span>Tipo sanguíneo</span><strong>{{ patient.bloodType }}</strong></div>
+        <div class="full"><span>Endereço</span><strong>{{ patient.address }}</strong></div>
+        <div class="full"><span>Histórico médico</span><strong>{{ patient.medicalHistory }}</strong></div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/patients" class="secondary-button">Voltar</a>
+        <a [routerLink]="['/patients', patient.id, 'edit']" class="primary-button">Editar paciente</a>
+      </div>
+    </section>
+  }
+</main>
