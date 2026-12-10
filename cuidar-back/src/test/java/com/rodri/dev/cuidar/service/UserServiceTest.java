@@ -157,4 +157,5 @@ class UserServiceTest {
         verify(userRepository).findById(99L);
         verify(userRepository, never()).deleteById(anyLong());
    }
+
 }
