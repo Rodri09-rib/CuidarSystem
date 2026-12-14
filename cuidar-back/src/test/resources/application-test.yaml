@@ -12,3 +12,7 @@ spring:
         ddl-auto: create-drop
     flyway:
       enabled: false
+api:
+  security:
+    token:
+      secret: cuidar-integration-test-secret-with-at-least-32-bytes
