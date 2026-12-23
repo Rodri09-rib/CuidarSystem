@@ -4,6 +4,8 @@ import com.rodri.dev.cuidar.dto.*;
 import com.rodri.dev.cuidar.entity.Patient;
 import com.rodri.dev.cuidar.service.PatientService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,10 +30,10 @@ public class PatientController {
     }
 
     @GetMapping
-    public List<PatientDto> findAll() {
-        return patientService.findAll().stream()
-                .map(PatientDto :: new)
-                .toList();
+    public List<PatientDto> findAll(@PageableDefault(size = 10) Pageable pageable) {
+        return patientService.findAll(pageable)
+                .map(PatientDto::new)
+                .getContent();
     }
 
     @GetMapping("/{id}")

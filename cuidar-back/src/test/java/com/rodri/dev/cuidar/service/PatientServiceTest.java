@@ -7,8 +7,13 @@ import com.rodri.dev.cuidar.exception.ResourceNotFoundException;
 import com.rodri.dev.cuidar.repository.PatientRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.ArgumentCaptor;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
@@ -55,7 +60,7 @@ class PatientServiceTest {
     }
 
     @Test
-    void findAll() {
+    void findAllUsesPaginationWithTenPatients() {
 
         Patient patient1 = new Patient(
                 "Rodri",
@@ -81,16 +86,21 @@ class PatientServiceTest {
                 "Alergica a poeira"
         );
 
-        when(patientRepository.findAll()).thenReturn(List.of(patient1, patient2));
+        Pageable requestedPage = PageRequest.of(1, 25);
+        when(patientRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(patient1, patient2)));
 
-        List<Patient> patients = patientService.findAll();
+        Page<Patient> patients = patientService.findAll(requestedPage);
 
         assertAll(
-                () -> assertEquals("Rodri", patients.get(0).getName()),
-                () -> assertEquals("Ana", patients.get(1).getName())
+                () -> assertEquals("Rodri", patients.getContent().get(0).getName()),
+                () -> assertEquals("Ana", patients.getContent().get(1).getName())
         );
 
-        verify(patientRepository).findAll();
+        ArgumentCaptor<Pageable> pageableCaptor = ArgumentCaptor.forClass(Pageable.class);
+        verify(patientRepository).findAll(pageableCaptor.capture());
+        assertEquals(1, pageableCaptor.getValue().getPageNumber());
+        assertEquals(10, pageableCaptor.getValue().getPageSize());
     }
 
     @Test
@@ -225,4 +235,3 @@ class PatientServiceTest {
         verify(patientRepository, never()).deleteById(anyLong());
     }
 }
-

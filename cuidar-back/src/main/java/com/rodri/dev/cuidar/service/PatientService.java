@@ -4,9 +4,11 @@ import com.rodri.dev.cuidar.dto.PatientRequestDto;
 import com.rodri.dev.cuidar.entity.Patient;
 import com.rodri.dev.cuidar.exception.ResourceNotFoundException;
 import com.rodri.dev.cuidar.repository.PatientRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Locale;
 
 
@@ -36,8 +38,13 @@ public class PatientService {
 
     }
 
-    public List<Patient> findAll() {
-        return patientRepository.findAll();
+    public Page<Patient> findAll(Pageable pageable) {
+        Pageable firstTen = PageRequest.of(
+                pageable.getPageNumber(),
+                10,
+                pageable.getSort()
+        );
+        return patientRepository.findAll(firstTen);
     }
 
     public Patient findById(Long id ) {
