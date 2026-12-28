@@ -1,0 +1,22 @@
+<main class="patients-page">
+  <header class="page-header">
+    <div><a routerLink="/dashboard" class="back-link">← Dashboard</a><h1>Técnicos de enfermagem</h1><p>{{ filteredTechnicians().length }} técnico(s) encontrado(s)</p></div>
+    <a routerLink="/nursing-technicians/new" class="primary-button">+ Novo técnico</a>
+  </header>
+  <section class="toolbar"><input type="search" placeholder="Buscar por nome ou e-mail" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" /></section>
+  @if (errorMessage) { <div class="alert">{{ errorMessage }}</div> }
+  @if (loading) { <div class="state">Carregando técnicos...</div> }
+  @else {
+    <div class="table-card">
+      <table><thead><tr><th>TÉCNICO</th><th>E-MAIL</th><th>AÇÕES</th></tr></thead><tbody>
+        @for (technician of filteredTechnicians(); track technician.id) {
+          <tr><td><strong>{{ technician.name }}</strong></td><td>{{ technician.email }}</td><td class="actions">
+            <a [routerLink]="['/nursing-technicians', technician.id]">Ver</a>
+            <a [routerLink]="['/nursing-technicians', technician.id, 'edit']">Editar</a>
+            <button type="button" (click)="deleteTechnician(technician)">Excluir</button>
+          </td></tr>
+        } @empty { <tr><td colspan="3" class="empty">Nenhum técnico disponível.</td></tr> }
+      </tbody></table>
+    </div>
+  }
+</main>

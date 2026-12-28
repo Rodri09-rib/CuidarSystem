@@ -1,0 +1,18 @@
+<main class="patient-form-page">
+  <header class="page-header"><div><a [routerLink]="technicianId ? ['/nursing-technicians', technicianId] : '/nursing-technicians'" class="back-link">← Voltar</a><h1>{{ technicianId ? 'Editar técnico' : 'Novo técnico de enfermagem' }}</h1></div></header>
+  @if (loading) { <div class="state">Carregando dados...</div> }
+  @else {
+    <form (ngSubmit)="submit()" #technicianForm="ngForm" class="form-card">
+      @if (errorMessage) { <div class="alert">{{ errorMessage }}</div> }
+      <div class="form-grid">
+        <label>Nome completo *<input name="name" [(ngModel)]="model.name" required /></label>
+        <label>E-mail *<input type="email" name="email" [(ngModel)]="model.email" required /></label>
+        <label class="full">{{ technicianId ? 'Nova senha *' : 'Senha *' }}<input type="password" name="password" [(ngModel)]="model.password" required minlength="4" /></label>
+      </div>
+      <div class="form-actions">
+        <a [routerLink]="technicianId ? ['/nursing-technicians', technicianId] : '/nursing-technicians'" class="secondary-button">Cancelar</a>
+        <button type="submit" class="primary-button" [disabled]="technicianForm.invalid || saving">{{ saving ? 'Salvando...' : 'Salvar técnico' }}</button>
+      </div>
+    </form>
+  }
+</main>

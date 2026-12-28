@@ -1,0 +1,12 @@
+<main class="patient-detail-page">
+  <header class="page-header"><div><a routerLink="/nursing-technicians" class="back-link">← Técnicos</a><h1>Detalhes do técnico</h1></div></header>
+  @if (loading) { <div class="state">Carregando técnico...</div> }
+  @else if (errorMessage) { <div class="alert">{{ errorMessage }}</div> }
+  @else if (technician) {
+    <section class="detail-card">
+      <div class="detail-header"><div><h2>{{ technician.name }}</h2><span>Técnico de enfermagem {{ technician.id }}</span></div></div>
+      <div class="details-grid"><div><span>E-mail</span><strong>{{ technician.email }}</strong></div></div>
+      <div class="form-actions"><a routerLink="/nursing-technicians" class="secondary-button">Voltar</a><a [routerLink]="['/nursing-technicians', technician.id, 'edit']" class="primary-button">Editar técnico</a></div>
+    </section>
+  }
+</main>

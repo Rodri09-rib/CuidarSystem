@@ -46,7 +46,7 @@
           <span>Escala de plantões</span>
         </button>
 
-        <button class="nav-item" [class.active]="activeMenu() === 'team'" (click)="activeMenu.set('team')">
+        <button class="nav-item" [class.active]="activeMenu() === 'team'" (click)="openNursingTechnicians(); activeMenu.set('team')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
             <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
@@ -211,8 +211,8 @@
               </svg>
             </div>
           </div>
-          <div class="kpi-value">--</div>
-          <span class="kpi-sub">Dados ainda não disponíveis</span>
+          <div class="kpi-value">{{ team().length }}</div>
+          <span class="kpi-sub">Técnicos cadastrados</span>
         </article>
       </section>
 
@@ -303,19 +303,19 @@
           <div class="card-header">
             <div>
               <h2>Equipe de plantão</h2>
-              <span class="card-subtitle">Nenhum dado de equipe disponível</span>
+              <span class="card-subtitle">{{ team().length }} técnico(s) cadastrado(s)</span>
             </div>
-            <a class="link-action" href="javascript:void(0)">Ver escala →</a>
+            <a class="link-action" (click)="openNursingTechnicians()" href="javascript:void(0)">Ver equipe →</a>
           </div>
 
           <div class="team-grid">
-            @for (member of team; track member.name) {
+            @for (member of team(); track member.id) {
             <div class="team-card">
               <strong>{{ member.name }}</strong>
-              <span class="team-role">{{ member.role }}</span>
+              <span class="team-role">Técnico de enfermagem</span>
               <div class="team-status">
                 <span class="status-dot"></span>
-                <span>{{ member.status }} · {{ member.patientsCount }} pacientes</span>
+                <span>{{ member.email }}</span>
               </div>
             </div>
             }

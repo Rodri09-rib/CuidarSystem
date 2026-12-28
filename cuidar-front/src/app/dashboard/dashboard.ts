@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PatientDto, PatientService } from '../service/PatientService';
+import { NursingTechnicianDto, NursingTechnicianService } from '../service/NursingTechnicianService';
 
 interface DashboardUser {
   fullName: string;
@@ -65,11 +66,18 @@ export class Dashboard {
 
   readonly tasks = signal<Task[]>([]);
 
-  readonly team: Array<{ name: string; role: string; status: string; patientsCount: number }> = [];
+  readonly team = signal<NursingTechnicianDto[]>([]);
 
-  constructor(private patientService: PatientService, private router: Router) {
+  constructor(
+    private patientService: PatientService,
+    private nursingTechnicianService: NursingTechnicianService,
+    private router: Router
+  ) {
     this.patientService.findAll().subscribe({
       next: patients => this.patients.set(patients.map(patient => this.toDashboardPatient(patient)))
+    });
+    this.nursingTechnicianService.findAll().subscribe({
+      next: technicians => this.team.set(technicians)
     });
   }
 
@@ -79,6 +87,10 @@ export class Dashboard {
 
   openNewPatient(): void {
     void this.router.navigate(['/patients/new']);
+  }
+
+  openNursingTechnicians(): void {
+    void this.router.navigate(['/nursing-technicians']);
   }
 
   toggleTask(id: number): void {

@@ -35,7 +35,7 @@ export class App implements OnDestroy {
   }
 
   private isProtectedRoute(url: string): boolean {
-    return ['/dashboard', '/patients', '/account'].some(path => url.startsWith(path));
+    return ['/dashboard', '/patients', '/nursing-technicians', '/account'].some(path => url.startsWith(path));
   }
 
   newUser : UserRequestDto = {
